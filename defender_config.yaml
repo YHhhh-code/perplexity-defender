@@ -1,0 +1,33 @@
+model:
+  name: "gpt2"
+  device: "auto"  # "cuda" 或 "cpu" 或 "auto"
+
+threshold:
+  fixed_value: 158.11  # 原来是 100.0
+  min_threshold: 10.0
+  max_threshold: 500.0
+
+logging:
+  level: "INFO"
+  log_file: "malicious_requests.log"   # 确保是相对路径或绝对路径
+  log_malicious_only: true
+
+detection:
+  enable_repeat_token_detection: true
+  enable_special_char_detection: true
+
+  # ===== 滑窗自适应配置 =====
+adaptive:
+  enabled: true
+  window_size: 1000
+  update_interval: 100
+  max_change_ratio: 0.05
+  min_samples_for_update: 50
+  # ===== 新增：异常流量检测 =====
+  pause_on_attack_surge: true        # 攻击突增时暂停自适应
+  attack_rate_threshold: 0.5         # 1分钟内恶意率>50%时暂停
+  pause_duration_seconds: 60         # 暂停时长（秒）
+
+explainability:
+    level: "standard"  # minimal / standard / debug
+    max_tokens_displayed: 20  # 最多显示多少个异常token位置
